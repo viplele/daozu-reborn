@@ -1,13 +1,61 @@
-# 道祖重修传（Daozu Reborn）
+<div align="center">
 
-> 道途重启，万法归一。
+<h1>道祖重修传 · Daozu Reborn</h1>
 
-《道祖重修传》是一款纯静态、零构建的浏览器 3D 修仙开放世界网页游戏。玩家从微末起步，在原创七境山海间御剑、探索、战斗与游历。
+**道途重启，万法归一。**
 
-本仓库是《道祖重修传》的**独立公开整理版**。
-![首页](docs/screenshot-home.png)
+一款运行于浏览器的 3D 修仙开放世界游戏，从微末起步，御剑游历七境山海，探索山川秘境，体验自由探索与仙法战斗。
 
-![实机画面](docs/screenshot-game.png)
+游戏为纯静态、零构建的网页项目；本仓库是《道祖重修传》的**独立公开整理版**。
+
+<p>
+  <img src="https://img.shields.io/badge/Web%203D-6D5DFB?style=for-the-badge&logo=webgl&logoColor=white" alt="Web 3D" />
+  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/WebGL%202-990000?style=for-the-badge&logo=webgl&logoColor=white" alt="WebGL 2" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
+  <img src="https://img.shields.io/badge/Open%20World-3B82F6?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="Open World" />
+  <img src="https://img.shields.io/badge/Browser%20Game-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Browser Game" />
+</p>
+
+</div>
+
+<p align="center">
+  <a href="https://nttd.dnsa.top/">
+    <img src="docs/screenshot-home.png" alt="《道祖重修传》游戏首页截图" width="100%" />
+  </a>
+</p>
+<p align="center"><sub>游戏首页 · 七境山海与御剑探索</sub></p>
+
+<p align="center">
+  <img src="docs/screenshot-game.png" alt="《道祖重修传》实机画面截图" width="100%" />
+</p>
+<p align="center"><sub>实机画面 · 3D 场景与角色探索</sub></p>
+
+## 核心特色
+
+- **御剑飞行** — 在 3D 世界中自由移动与飞行。
+- **七境山海** — 探索不同区域构成的开放世界。
+- **自由探索** — 包含城镇、村落、宗门、港口、遗迹、山水与秘境等地点。
+- **仙法战斗** — 使用剑招与仙法体验战斗。
+- **3D 场景交互** — 通过实时 3D 场景实现探索和互动。
+- **PWA 支持** — 提供渐进式 Web 应用相关能力及离线兜底。
+
+## 快速入口
+
+<p align="center">
+  <a href="https://nttd.dnsa.top/">
+    <img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-nttd.dnsa.top-6D5DFB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="在线体验" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/viplele/daozu-reborn">查看源代码</a> ·
+  <a href="guide.html">游戏指南</a> ·
+  <a href="changelog.html">更新日志</a>
+</p>
+
+---
 
 ## 来源与授权关系
 
