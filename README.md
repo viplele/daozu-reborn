@@ -4,15 +4,14 @@
 
 《道祖重修传》是一款纯静态、零构建的浏览器 3D 修仙开放世界网页游戏。玩家从微末起步，在原创七境山海间御剑、探索、战斗与游历。
 
-本仓库是《道祖重修传》的**独立公开整理版**，不是原私有项目 `viplele/yijianshanhai` 的完整镜像。原项目及历史提交仍保持 Private，未迁移到本仓库。
-
+本仓库是《道祖重修传》的**独立公开整理版**。
 ![首页](docs/screenshot-home.png)
 
 ![实机画面](docs/screenshot-game.png)
 
 ## 来源与授权关系
 
-- **原作与代码来源**：LeSwinton 的网页游戏《一剑山海》。本项目在其基础上完成了《道祖重修传》品牌重塑、界面与玩法改造。
+- **原作与代码来源**：LeSwinton 的nttd.dnsa.top。本项目在其基础上完成了《道祖重修传》品牌重塑、界面与玩法改造。
 - **授权确认**：经项目维护者确认，已获得 LeSwinton 相关代码和素材的授权，允许公开修改后的源代码并允许他人下载。授权原文/授权书未随本仓库提供，建议维护者另行归档。
 - **署名**：保留原作者 **LeSwinton** 的署名及主页链接（游戏内「制作」按钮、`assets/theme/intro.css`、`CREDITS.md`）。
 - **不属于本项目原创的内容**：`assets/canglan/*`、`assets/wilds/chr/*` 以及派生的 `assets/canglan.js`、`assets/canglan-core.js`、`assets/wilds.js` 来自 `tower-royale` 项目及其素材管线，详见 `CREDITS.md` 和 `THIRD-PARTY-NOTICES.md`。
@@ -103,5 +102,4 @@ $env:PORT = "8124"; node server.js
 - 白汐市地点已从地图数据移除；`assets/streetgen.js` 的依赖已删除，不留下失效 import。
 - 外部 `toy-sdk.js` 容器 SDK 已禁用；独立浏览器直接运行，不依赖第三方容器。
 - `assets/canglan.js` 的着色器重复注入已修复（苍澜水面不再报 GLSL 重定义）；首次进入苍澜峡谷仍需加载本地素材。
-- 测试环境：本地 Chromium/Edge via Playwright；主页、开始、移动、地图、设置、苍澜峡谷与 SW 注册已验证；Three.js 存在“Multiple instances of Three.js being imported”警告（非错误）。
-- 尚未在本阶段推送 GitHub；仓库创建与最终许可证待用户确认。
+
