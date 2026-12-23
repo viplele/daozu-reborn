@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="原创占位图">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1d3a"/>
+      <stop offset=".55" stop-color="#2f4c6d"/>
+      <stop offset="1" stop-color="#0a2c43"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".7" cy=".3" r=".5">
+      <stop offset="0" stop-color="#ffe8b0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffe8b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+  <path d="M0 650 L220 430 L360 560 L520 470 L760 650 L980 520 L1240 700 L1430 500 L1600 640 V900 H0 Z" fill="#2c4a66"/>
+  <path d="M0 730 L260 610 L500 740 L760 620 L1040 760 L1300 650 L1600 760 V900 H0 Z" fill="#0a2c43"/>
+  <text x="800" y="470" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="150" fill="#ffeec4" opacity=".28">道</text>
+</svg>

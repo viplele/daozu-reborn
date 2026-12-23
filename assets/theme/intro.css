@@ -1,0 +1,226 @@
+/* U2 首页 #intro —— 素笺 · 朱砂 */
+html.yjsh-skin #intro::before {
+  background: none;
+}
+html.yjsh-skin #intro:not([hidden]) {
+  background:
+    linear-gradient(90deg, rgba(243, 234, 214, 0.94) 0%, rgba(243, 234, 214, 0.8) 34%, rgba(243, 234, 214, 0) 62%),
+    linear-gradient(0deg, rgba(20, 26, 24, 0.42), transparent 30%);
+}
+html.yjsh-skin #intro .title h1 {
+  color: var(--yj-ink);
+  text-shadow: none;
+  filter: none;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: clamp(30px, min(4.2vw, 5.4vh), 82px);
+  line-height: 1.02;
+  margin: 0.08em 0 0.1em 0;
+}
+/* 五字竖排标题比原四字更高：标题列锚定在作者署名条（#toyAuthor，top: clamp(4px,3%,32px)，min-height 44px）下方，
+   避免整列垂直居中时标题上端顶进署名条；矮视口由下方 max-height:680px 的紧凑规则接管。 */
+html.yjsh-skin #intro .title,
+html.mobile.yjsh-skin #intro .title {
+  top: calc(clamp(4px, 3%, 32px) + 46px + 0.8vh);
+  transform: none;
+  max-height: calc(100% - clamp(4px, 3%, 32px) - 46px - 1.6vh);
+  overflow-y: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+html.yjsh-skin #intro .title h1::before {
+  content: "LeSwinton";
+  position: absolute;
+  right: -54px;
+  bottom: 6px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: 12px/1 var(--yj-font);
+  letter-spacing: 0.16em;
+  color: var(--yj-paper);
+  background: var(--yj-cinnabar);
+  border-radius: 6px 8px 5px 7px;
+  padding: 0.5em 0.28em;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+  text-shadow: none;
+  filter: none;
+}
+html.yjsh-skin #intro .title p {
+  color: var(--yj-ink-2);
+  letter-spacing: 0.32em;
+  font-size: 1.02rem;
+  margin-bottom: clamp(1.2rem, 4vh, 3rem);
+}
+html.yjsh-skin #intro .title nav button {
+  color: var(--yj-ink);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  position: relative;
+  padding: 10px 0;
+  width: min(360px, 62vw);
+  font-family: var(--yj-font);
+  letter-spacing: 0.1em;
+  transition: color var(--yj-t-fast) var(--yj-ease);
+}
+/* 注意：按钮是 display:flex 容器，absolute 伪元素只写 bottom:0 会被 flex 的静态位置居中，
+   变成压在字中间的横线；这里用显式 top 定位到按钮下沿。 */
+html.yjsh-skin #intro .title nav button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  bottom: auto;
+  height: 1px;
+  background: var(--yj-line-2);
+}
+html.yjsh-skin #intro .title nav button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);
+  bottom: auto;
+  height: 2px;
+  width: 100%;
+  background: var(--yj-cinnabar);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--yj-t-mid) var(--yj-ease);
+}
+html.yjsh-skin #intro .title nav button:hover,
+html.yjsh-skin #intro .title nav button:focus-visible {
+  color: var(--yj-cinnabar);
+  background: transparent;
+  outline: none;
+}
+html.yjsh-skin #intro .title nav button:hover::before,
+html.yjsh-skin #intro .title nav button:focus-visible::before {
+  transform: scaleX(1);
+}
+html.yjsh-skin #intro .title nav small {
+  border: 1px solid var(--yj-cinnabar);
+  color: var(--yj-cinnabar);
+  background: transparent;
+  font: 11px/1 ui-monospace, Consolas, monospace;
+  padding: 3px 6px;
+  border-radius: 2px;
+  letter-spacing: 0;
+}
+html.yjsh-skin #coverCycle {
+  --muted: #6b7268;
+  color: var(--yj-ink);
+  text-shadow: none;
+}
+html.yjsh-skin #coverCycle .coverLandscape {
+  background: rgba(247, 240, 224, 0.92);
+  border: 1px solid rgba(29, 35, 32, 0.16);
+  border-left: 4px solid var(--yj-cinnabar);
+  border-radius: 3px;
+  padding: 10px 16px 10px 14px;
+  box-shadow: 0 12px 34px rgba(10, 20, 18, 0.28);
+}
+html.yjsh-skin #coverRegion {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #coverName {
+  color: var(--yj-ink);
+  font-size: 22px;
+}
+html.yjsh-skin #visitCover i {
+  background: var(--yj-cinnabar);
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--yj-paper);
+}
+html.yjsh-skin #coverCycle button:hover {
+  color: var(--yj-cinnabar);
+  filter: none;
+}
+html.yjsh-skin .coverControls {
+  border-top: 1px solid var(--yj-line-2);
+}
+html.yjsh-skin #coverRail button:before {
+  width: 4px;
+  height: 14px;
+  background: var(--yj-ink-3);
+  border: 0;
+  transform: none;
+}
+html.yjsh-skin #coverRail button:is([aria-pressed="true"], :hover):before {
+  background: var(--yj-cinnabar);
+  outline: 0;
+  box-shadow: none;
+}
+html.yjsh-skin #coverHold:before {
+  border-color: var(--yj-ink-2);
+}
+html.yjsh-skin #toyAuthor {
+  background: rgba(243, 234, 214, 0.82);
+  border-block: 1px solid var(--yj-line-2);
+  color: var(--yj-ink);
+}
+html.yjsh-skin #toyAuthor span {
+  background: var(--yj-cinnabar);
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--yj-paper);
+}
+html.yjsh-skin #toyAuthor small {
+  border-left: 1px solid var(--yj-line-2);
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #toyAuthor:enabled:is(:hover, :focus-visible) {
+  border-color: var(--yj-cinnabar);
+  background: rgba(247, 240, 224, 0.95);
+}
+html.yjsh-skin #toyLandscape {
+  background: rgba(243, 234, 214, 0.86);
+  border-block: 1px solid var(--yj-line-2);
+  color: var(--yj-ink);
+}
+
+/* 主页五按钮字号统一：原版把 primary 放大（桌面 1.42rem / 手机 19px），五个选项观感不齐；
+   统一为普通按钮字号（金色渐变底保留，主次靠配色区分）。 */
+html.yjsh-skin #intro .title nav .primary {
+  font-size: 1.37rem !important;
+  padding-block: 0.45em;
+}
+html.mobile.yjsh-skin #intro .title nav button,
+html.mobile.yjsh-skin #intro .title nav .primary {
+  font-size: 16px !important;
+}
+/* 宿主容器加 html.mobile 时，导航列宽度收窄到 clamp(148px,26cqw,185px)；按钮宽度跟随导航列，
+   避免沿用桌面 360px 宽度导致文字居中后偏出下划线。 */
+html.mobile.yjsh-skin #intro .title nav button,
+html.mobile.yjsh-skin #intro .title nav .primary {
+  width: 100%;
+}
+
+/* 《道祖重修传》五字竖排标题 + 矮视口（手机横屏等）紧凑排版：避免标题与按钮溢出屏幕 */
+@media (max-height: 680px) {
+  html.yjsh-skin #intro .title h1 {
+    font-size: clamp(20px, 5.2vh, 40px);
+    letter-spacing: 0.06em;
+  }
+  html.yjsh-skin #intro .title p {
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+  }
+  html.yjsh-skin #intro .title nav {
+    gap: 0;
+  }
+  html.yjsh-skin #intro .title nav button,
+  html.yjsh-skin #intro .title nav .primary,
+  html.mobile.yjsh-skin #intro .title nav button,
+  html.mobile.yjsh-skin #intro .title nav .primary {
+    padding: 1px 0;
+    min-height: 0;
+    line-height: 1.2;
+    font-size: 0.9rem !important;
+  }
+  html.yjsh-skin #intro .title nav small {
+    display: none;
+  }
+}

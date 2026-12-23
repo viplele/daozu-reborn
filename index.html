@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-Hans" class="yjsh-skin">
+  <head><script>(function(){try{var W=window;if(!W.parent||W.parent===W){return;}var T=["pointerdown","touchstart","wheel"],done=false;
+var on=function(e){try{if(done||(e&&e.isTrusted===false)){return;}done=true;
+ for(var i=0;i<T.length;i++){W.removeEventListener(T[i],on,true);}
+ W.parent.postMessage({ns:"toy-shell-ability",type:"first_interaction"},"*");}catch(x){}};
+for(var i=0;i<T.length;i++){W.addEventListener(T[i],on,{capture:true,passive:true});}}catch(e){}})();</script><script>(function(){try{
+var W=window;if(W.__TOY_PERF__){return;}
+var P=W.performance;if(!P||!P.getEntriesByType){return;}
+var M={fw:[],sent:false};W.__TOY_PERF__=M;
+M.pnow=function(){try{return P.now?P.now():(Date.now()-M.t0);}catch(e){return 0;}};
+M.head=Math.round(P.now?P.now():0);
+M.t0=Math.round((P.timeOrigin!==undefined&&P.timeOrigin!==null)?P.timeOrigin:
+ ((P.timing&&P.timing.navigationStart)||Date.now()));
+M.sid=(W.crypto&&W.crypto.randomUUID)?W.crypto.randomUUID():
+ (Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10));
+M.fcp=undefined;
+M.readFCP=function(){try{
+ if(M.fcp!==undefined){return M.fcp;}
+ var es=P.getEntriesByType("paint")||[];
+ for(var i=0;i<es.length;i++){
+  if(es[i].name==="first-contentful-paint"){M.fcp=Math.round(es[i].startTime);return M.fcp;}}
+}catch(e){}
+return M.fcp;};
+try{var po=new W.PerformanceObserver(function(l){try{
+ var es=l.getEntries();for(var i=0;i<es.length;i++){
+  if(es[i].name==="first-contentful-paint"&&M.fcp===undefined){M.fcp=Math.round(es[i].startTime);
+   try{if(M.onFCP){M.onFCP();}}catch(e){}}}
+}catch(e){}});
+try{po.observe({type:"paint",buffered:true});}catch(e){po.observe({entryTypes:["paint"]});}
+}catch(e){}
+M.probe=function(){try{
+ var hit=[];var d=document;
+ var add=function(k){if(hit.indexOf(k)<0){hit.push(k);}};
+ if(W.unityInstance||W.UnityLoader||W.createUnityInstance){add("unity");}
+ if(W.vm||W.Scratch||W.ScratchVM){add("scratch");}
+ if(W.cc||W.cocos){add("cocos");}
+ if(W.Godot){add("godot");}
+ if(W.PIXI){add("pixi");}
+ if(W.Phaser){add("phaser");}
+ if(W.THREE){add("three");}
+ if(W.BABYLON){add("babylon");}
+ if(W.WebAssembly&&W.Module&&(W.Module.asm||W.Module.wasmBinary||W._malloc)){add("wasm");}
+ if(W.Vue||d.querySelector&&d.querySelector("[data-v-app]")){add("vue");}
+ if(W.React||W.ReactDOM){add("react");}
+ for(var i=0;i<hit.length;i++){if(M.fw.indexOf(hit[i])<0){M.fw.push(hit[i]);}}
+}catch(e){}};
+M.kind=function(){try{
+ var cv=document.getElementsByTagName?document.getElementsByTagName("canvas"):[];
+ var engine=["unity","scratch","cocos","godot","pixi","phaser","three","babylon"];
+ var hasEngine=false;
+ for(var i=0;i<engine.length;i++){if(M.fw.indexOf(engine[i])>=0){hasEngine=true;break;}}
+ if(cv&&cv.length>0){return hasEngine?"canvas-engine":"canvas";}
+ return hasEngine?"dom-engine":"dom";
+}catch(e){return "unknown";}};
+M.collect=function(withKind){try{
+ var nav=(P.getEntriesByType("navigation")||[])[0]||{};
+ var o={toy_id:M.toyID,render_mode:M.renderMode,layer:M.layer,
+  session_id:M.sid,time_origin:M.t0};
+ var put=function(k,v){try{var x=Math.round(v||0);if(x>0){o[k]=x;}}catch(e){}};
+ put("ttfb",nav.responseStart);put("dcl",nav.domContentLoadedEventEnd);
+ put("load",nav.loadEventEnd);put("doc_bytes",nav.decodedBodySize);
+ put("head_ms",M.head);put("transfer_bytes",nav.transferSize);
+ put("encoded_bytes",nav.encodedBodySize);
+ if(withKind){M.probe();o.kind=M.kind();o.fw=M.fw.join(",");}
+ var fcp=M.readFCP();
+ if(fcp!==undefined){o.fcp=fcp;}
+ if(M.fcpEst!==undefined){o.fcp_est=M.fcpEst;}
+ if(M.selfArmed){put("ff_self",M.ffSelf);o.ff_self_src=M.ffSrc||(M.selfDone?"none":"pending");}
+ return o;
+}catch(e){return null;}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var P=W.performance;if(!P){return;}
+M.fcpEst=undefined;
+M.armEst=function(){try{
+ if(M.estArmed){return;}M.estArmed=true;
+ if(!W.MutationObserver){return;}
+ var D=document;
+ var SKIP={SCRIPT:1,STYLE:1,LINK:1,META:1,HEAD:1,TITLE:1,NOSCRIPT:1,TEMPLATE:1};
+ var INK={IMG:1,SVG:1,VIDEO:1,INPUT:1,BUTTON:1,TEXTAREA:1,SELECT:1};
+ var vis=function(n){try{var s=W.getComputedStyle(n);
+  return !s||(s.display!=="none"&&s.visibility!=="hidden"&&s.opacity!=="0");
+ }catch(e){return true;}};
+ var scan=function(n,dep){try{
+  if(dep>14){return false;}
+  if(n.nodeType===3){return /\S/.test(n.nodeValue||"");}
+  if(n.nodeType!==1){return false;}
+  if(SKIP[n.tagName]){return false;}
+  if(!vis(n)){return false;}
+  if(INK[n.tagName]){return true;}
+  try{var s=W.getComputedStyle(n);
+   if(s&&s.backgroundImage&&s.backgroundImage!=="none"){return true;}}catch(e){}
+  var c=n.childNodes||[];
+  for(var i=0;i<c.length;i++){if(scan(c[i],dep+1)){return true;}}
+  return false;
+ }catch(e){return false;}};
+ var anc=function(n){try{var p=n.parentNode;
+  while(p&&p.nodeType===1){if(SKIP[p.tagName]||!vis(p)){return false;}p=p.parentNode;}
+  return true;
+ }catch(e){return true;}};
+ var ink=function(n){try{
+  if(!n||!D.body){return false;}
+  if(n!==D.body&&(!D.body.contains||!D.body.contains(n))){return false;}
+  if(!anc(n)){return false;}
+  return scan(n,0);
+ }catch(e){return false;}};
+ var now=function(){try{return Math.round(P.now?P.now():(Date.now()-M.t0));}catch(e){return 0;}};
+ var mark=function(){try{
+  if(M.fcpEst!==undefined){return;}
+  var set=function(){try{if(M.fcpEst===undefined){M.fcpEst=now();}}catch(e){}};
+  if(W.requestAnimationFrame){W.requestAnimationFrame(function(){try{setTimeout(set,0);}catch(e){set();}});}
+  else{setTimeout(set,16);}
+ }catch(e){}};
+ var both=function(){try{mark();if(M.selfMark){M.selfMark();}}catch(e){}};
+ var mo=new W.MutationObserver(function(rs){try{
+  for(var i=0;i<rs.length;i++){
+   var a=rs[i].addedNodes||[];
+   for(var j=0;j<a.length;j++){if(ink(a[j])){both();mo.disconnect();return;}}
+   if(rs[i].type==="characterData"&&ink(rs[i].target)){both();mo.disconnect();return;}}
+ }catch(e){}});
+ mo.observe(D,{childList:true,subtree:true,characterData:true});
+}catch(e){}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var P=W.performance;if(!P){return;}
+M.ffSelf=undefined;M.ffSrc=undefined;M.cvs=[];
+var hit=function(src){try{
+ if(M.ffSelf!==undefined){return;}
+ M.ffSelf=Math.round(M.pnow());M.ffSrc=src;M.unhookCtx();
+ try{if(M.onSelf){M.onSelf();}}catch(e){}
+}catch(e){}};
+M.unhookCtx=function(){try{
+ var H=W.HTMLCanvasElement;
+ if(M.gcOrig&&H&&H.prototype&&H.prototype.getContext===M.gcWrap){H.prototype.getContext=M.gcOrig;}
+ M.gcOrig=null;M.gcWrap=null;M.cvs=[];
+}catch(e){}};
+M.selfMark=function(){try{
+ if(M.ffSelf!==undefined||!W.requestAnimationFrame){return;}
+ W.requestAnimationFrame(function(){try{
+  W.requestAnimationFrame(function(){try{hit("raf2");}catch(e){}});
+ }catch(e){}});
+}catch(e){}};
+M.armSelf=function(){try{
+ if(M.selfArmed){return;}M.selfArmed=true;
+ var H=W.HTMLCanvasElement;
+ if(!H||!H.prototype||typeof H.prototype.getContext!=="function"){return;}
+ var orig=H.prototype.getContext;
+ M.gcOrig=orig;
+ M.gcWrap=function(t){
+  var r=orig.apply(this,arguments);
+  try{if(r&&M.cvs.length<8){
+   var dup=false;
+   for(var i=0;i<M.cvs.length;i++){if(M.cvs[i].c===this){dup=true;break;}}
+   if(!dup){M.cvs.push({c:this,t:(""+t).toLowerCase(),x:r,bad:false});}}}catch(e){}
+  return r;};
+ H.prototype.getContext=M.gcWrap;
+}catch(e){}};
+M.probeCanvas=function(round){try{
+ if(M.ffSelf!==undefined){return;}
+ var D=document;var gl=false;var tainted=false;
+ for(var i=0;i<M.cvs.length;i++){
+  var q=M.cvs[i];var cv=q.c;var x=q.x;
+  if(q.t.indexOf("webgl")>=0||q.t.indexOf("webgpu")>=0){gl=true;continue;}
+  if(q.bad||q.t!=="2d"||!x||!x.getImageData||!cv){continue;}
+  if(D.body&&D.body.contains&&!D.body.contains(cv)){continue;}
+  if(!cv.clientWidth||!cv.clientHeight||!cv.width||!cv.height){continue;}
+  var w=cv.width,h=cv.height;
+  var pts=[[w>>1,h>>1],[0,0],[w-1,h-1],[w>>2,h>>2]];
+  var p=pts[(round||0)%pts.length];
+  try{
+   var d=x.getImageData(p[0],p[1],1,1).data;
+   if(d[3]!==0||d[0]!==0||d[1]!==0||d[2]!==0){hit("pixel");return;}
+  }catch(er){q.bad=true;if(er&&er.name==="SecurityError"){tainted=true;}}
+ }
+ if(M.ffSrc===undefined){if(gl){M.ffSrc="gl-blind";}else if(tainted){M.ffSrc="tainted";}}
+}catch(e){}};
+}catch(e){}})();(function(){try{
+var W=window;var M=W.__TOY_PERF__;if(!M){return;}
+var NS="toy-shell-ability";
+M.toyID="***";M.renderMode=2;
+M.layer="content";
+M.armEst();M.armSelf();
+try{var pn=0;var pt=M.pnow();var pdone=function(){try{clearInterval(pk);}catch(e){}
+ try{if(M.unhookCtx){M.unhookCtx();}}catch(e){}
+ M.selfDone=true;try{if(M.onSelf){M.onSelf();}}catch(e){}};
+var pk=setInterval(function(){try{
+ M.probeCanvas(pn);
+ if(M.ffSelf!==undefined||++pn>=12||
+  (M.pnow()-pt)>=3600){pdone();}
+}catch(e){pdone();}},300);}catch(e){}
+M.seq=0;
+var flush=function(rs,up){try{
+ if(up==="self"){if(M.sent3){return;}M.sent3=true;}
+ else if(up){if(M.sent2){return;}M.sent2=true;}
+ else{if(M.sent){return;}M.sent=true;}
+ var o=M.collect(true);if(!o){return;}
+ o.flush_reason=up?(up==="self"?"self":"up"):rs;o.seq=++M.seq;o.ns=NS;o.type="perf";
+ M.pendingOut=(o.ff_self_src==="pending");
+ if(W.parent&&W.parent!==W){W.parent.postMessage(o,"*");}
+}catch(e){}};
+try{var n=0;var tk=setInterval(function(){try{M.probe();if(++n>8||M.done){clearInterval(tk);}}catch(e){}},400);}catch(e){}
+var arm=function(){try{
+ var waited=0;
+ var stop=function(t){try{M.done=true;clearInterval(t);}catch(e){}};
+ var tick=setInterval(function(){try{
+  waited+=300;
+  if(M.readFCP()!==undefined){stop(tick);flush("fcp",M.sent);return;}
+  if(M.fcpEst!==undefined){flush("est",false);}
+  if(waited>=5000){stop(tick);flush("bound",false);}
+ }catch(e){stop(tick);flush("err",false);}},300);
+ M.onFCP=function(){try{
+  if(!M.sent||M.sent2){return;}
+  stop(tick);flush("fcp",true);
+ }catch(e){}};
+ M.onSelf=function(){try{
+  if(!M.sent||M.sent3||!M.pendingOut){return;}
+  flush("self","self");
+ }catch(e){}};
+}catch(e){flush("err",false);}};
+if(document.readyState==="complete"){arm();}
+else{W.addEventListener("load",arm,false);}
+}catch(e){}})();</script><!-- [local mirror] anti-embed redirect removed for local run -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1924" />
+    <title>道祖重修传 - 念头通达网页版 | 仙侠开放世界网页游戏</title>
+    <meta name="description" content="道祖重修传（念头通达）是一款仙侠开放世界网页游戏，支持电脑和手机浏览器点击即玩，免费在线体验修仙之旅。" />
+    <meta property="og:title" content="道祖重修传 - 念头通达网页版" />
+    <meta property="og:description" content="道祖重修传（念头通达）是一款仙侠开放世界网页游戏，点击即玩，支持电脑和手机浏览器。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/brand/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/brand/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://github.com/viplele/daozu-reborn/" />
+    <meta property="og:url" content="https://github.com/viplele/daozu-reborn/" />
+    <meta property="og:site_name" content="道祖重修传" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="道祖重修传 - 念头通达网页版" />
+    <meta name="twitter:description" content="道祖重修传（念头通达）是一款仙侠开放世界网页游戏，点击即玩，支持电脑和手机浏览器。" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","@id":"https://github.com/viplele/daozu-reborn/#website","name":"道祖重修传","alternateName":["念头通达","念头通达网页版"],"url":"https://github.com/viplele/daozu-reborn/","inLanguage":"zh-CN","description":"道祖重修传（念头通达）是一款开放世界修仙网页游戏，支持电脑与手机浏览器点击即玩。"},
+      {"@type":"VideoGame","@id":"https://github.com/viplele/daozu-reborn/#videogame","name":"道祖重修传","alternateName":["念头通达","念头通达网页版"],"url":"https://github.com/viplele/daozu-reborn/","description":"道祖重修传是一款从微末起步的开放世界修仙网页游戏，支持电脑与手机浏览器。","genre":["仙侠","开放世界","角色扮演"],"gamePlatform":["Web browser","PC","Mobile"],"operatingSystem":"Web","applicationCategory":"Game","inLanguage":"zh-CN"}
+    ]}
+    </script>
+  </head>
+  <body style="margin: 0; background: #07121c">
+<style>
+  #toyOpening {
+    position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+    color: #fff5d9; background: linear-gradient(120deg, #082137, #365769);
+    font: 16px/1.5 STKaiti, KaiTi, "Kaiti SC", STSong, serif;
+    text-shadow: 0 2px 8px #041626;
+  }
+  #toyOpening img, #toyOpening svg, #toyOpening::before {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%;
+  }
+  #toyOpening::before {
+    content: ""; z-index: 1;
+    background: linear-gradient(90deg, #031627ec, #072139ad 28%, transparent 65%), linear-gradient(0deg, #02121fc4, transparent 25%);
+  }
+  #toyOpening section {
+    position: absolute; z-index: 2; left: max(8vw, env(safe-area-inset-left), var(--toy-left, 0px)); top: 49%;
+    transform: translateY(-50%); text-align: left;
+  }
+  #toyOpening strong, #toyOpening h1 {
+    margin: 0; font-size: min(8vw, 16vh, 112px); font-weight: normal; line-height: 1.35; letter-spacing: .06em;
+  }
+  #toyOpening small {
+    display: block; color: #ffe3a7; font-size: clamp(15px, 2.2vw, 24px); letter-spacing: .3em;
+  }
+  #toyOpening i {
+    display: block; margin: clamp(14px, 5vh, 52px) 0 12px; height: 1px; background: #f9d89169; overflow: hidden;
+  }
+  #toyOpening i::after {
+    content: ""; display: block; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, #fff7c6, transparent);
+    animation: swordLight 1.5s ease-in-out infinite;
+  }
+  @keyframes swordLight { from { transform: translateX(-100%) } to { transform: translateX(250%) } }
+  @media (prefers-reduced-motion: reduce) { #toyOpening i::after { animation: none } }
+  #toyOpening .seoLine { position: relative; z-index: 2; margin: 12px 0 0; font-size: clamp(13px, 1.4vw, 17px); letter-spacing: .08em; color: #ffe9b8; }
+  #toyOpening .seoLine a.seoGuide { position: static; display: inline; margin: 0; padding: 0 0 2px; border: 0; border-bottom: 1px solid #ffdfa0; background: none; color: #fff0c2; font: inherit; animation: none; }
+  #toyOpening span { font-size: clamp(14px, 1.6vw, 20px); letter-spacing: .14em }
+  #toyOpening a {
+    display: block; position: absolute; margin-top: .6em; padding: .4em .8em;
+    color: #ffdfa0; border: 1px solid #ffdfa0; background: #011426bf;
+    font: 15px/1.6 sans-serif; text-decoration: none;
+    animation: offerRetry 0s 15s backwards;
+  }
+  @keyframes offerRetry { from { visibility: hidden } }
+  #toyOpening aside {
+    position: absolute; z-index: 2; right: max(6%, var(--toy-right, 0px)); bottom: max(6%, env(safe-area-inset-bottom), var(--toy-bottom, 0px));
+    font: clamp(13px, 1.45vw, 18px)/1.5 sans-serif; letter-spacing: .08em;
+  }
+  #toyOpening .touchHint { display: none }
+  #toyOpening #toyLandscape { display: none }
+  @media (pointer: coarse) {
+    #toyOpening .touchHint { display: block }
+    #toyOpening .keyHint { display: none }
+  }
+  @media (orientation: portrait) {
+    #toyOpening img { object-position: 68% 50% }
+    #toyOpening::before { background: linear-gradient(#011426dc, transparent 45% 65%, #021523e0) }
+    #toyOpening section { top: max(21%, var(--toy-top, 0px) + 76px); left: 50%; transform: translate(-50%,-50%); text-align: center; white-space: nowrap }
+    #toyOpening a { left: 50%; transform: translateX(-50%) }
+    #toyOpening strong, #toyOpening h1 { font-size: 13vw }
+    #toyOpening i { margin: 2vh 0 10px }
+    #toyOpening aside { left: 6%; text-align: center }
+  }
+</style>
+<div id="toyOpening">
+  <svg viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="twilight" x2="0" y2="1">
+        <stop stop-color="#0b1d3a"/><stop offset=".5" stop-color="#2f4c6d"/><stop offset=".78" stop-color="#c08b7c"/><stop offset="1" stop-color="#1a455c"/>
+      </linearGradient>
+      <radialGradient id="dawn" cx=".615" cy=".44" r=".46">
+        <stop offset="0" stop-color="#ffe8b0" stop-opacity=".9"/><stop offset=".34" stop-color="#ffd28a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd28a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1000" height="540" fill="url(#twilight)"/>
+    <rect width="1000" height="540" fill="url(#dawn)"/>
+    <circle cx="612" cy="236" r="52" fill="#ffe3a6"/>
+    <circle cx="612" cy="236" r="82" fill="none" stroke="#ffe3a6" stroke-width="1.6" opacity=".55"/>
+    <circle cx="612" cy="236" r="104" fill="none" stroke="#ffe3a6" stroke-width="1" opacity=".26"/>
+    <text x="612" y="392" text-anchor="middle" font-family="STKaiti, KaiTi, 'Kaiti SC', STSong, 'Songti SC', serif" font-size="196" font-weight="700" fill="#ffeec4" opacity=".24">道</text>
+    <path d="M0 367L130 220L200 295L253 252L372 340L450 287L543 342L585 315L643 340L783 213L810 228L861 176L1000 276V540H0Z" fill="#566280"/>
+    <path d="M0 277L124 350L254 314L421 393L513 374L611 394L754 305L800 344L938 221L1000 270V540H0Z" fill="#2c4a66"/>
+    <path d="M0 297L194 422L311 400L470 465L612 440L669 456L788 389L820 404L1000 318V540H0Z" fill="#0a2c43"/>
+    <path d="M0 336 Q150 318 286 332 T560 326 T824 334 T1000 322 V346 H0Z" fill="#f7dcbc" opacity=".14"/>
+    <circle cx="742" cy="148" r="2.2" fill="#fff1cd" opacity=".7"/>
+    <circle cx="806" cy="92" r="1.5" fill="#fff1cd" opacity=".55"/>
+    <circle cx="530" cy="96" r="1.8" fill="#ffe6ad" opacity=".5"/>
+    <circle cx="678" cy="66" r="1.4" fill="#ffe6ad" opacity=".45"/>
+    <circle cx="898" cy="186" r="1.9" fill="#ffe6ad" opacity=".55"/>
+  </svg>
+  <section>
+    <h1>道祖重修传</h1>
+    <small>道途重启，万法归一。</small>
+    <p class="seoLine">仙侠开放世界网页游戏 · 点击即玩 · <a class="seoGuide" href="./guide.html">玩法与介绍</a></p>
+    <i></i>
+    <span role="status">正在开启道途…</span>
+    <a href="">重新加载</a>
+  </section>
+  <aside class="touchHint">左手推摇杆移动，右手滑动转向</aside>
+  <aside class="keyHint">W A S D 移动　·　鼠标转向</aside>
+</div>
+  <noscript><section style="position:relative;z-index:5;padding:24px;color:#fff5d9;background:#082137;font-family:KaiTi,serif"><strong>道祖重修传</strong><p>道祖重修传（念头通达）是一款仙侠开放世界网页游戏，支持电脑与手机浏览器点击即玩。</p><p><a href="./guide.html">玩法与操作说明</a> · <a href="./changelog.html">更新记录</a></p></section></noscript>
+
+  <script id="toyBoot" type="module" data-entry="./assets/game.js" data-style="./assets/index-Cy6sPX7m.css">const root = document.documentElement
+const touch = matchMedia('(pointer: coarse)').matches
+const canLock = touch && typeof screen.orientation?.lock === 'function'
+let requestMode
+let checkedInitialMode = false
+
+const rotate = document.createElement('button')
+rotate.id = 'toyLandscape'
+rotate.type = 'button'
+rotate.textContent = '横屏'
+rotate.hidden = !canLock
+rotate.addEventListener('click', (event) => {
+  event.stopPropagation()
+  requestLandscape()
+})
+
+async function requestLandscape() {
+  if (rotate.disabled) return
+  rotate.disabled = true
+  try {
+    if (requestMode) {
+      // 返回只表示调用结束，实际方向与安全区仍由容器通知更新。
+      await requestMode()
+    } else if (canLock) {
+      // Web 全屏和方向锁只能由点击触发，页面启动时不碰浏览器权限。
+      if (document.fullscreenEnabled && !document.fullscreenElement) await root.requestFullscreen()
+      await screen.orientation.lock('landscape')
+    }
+  } catch {
+    // 系统锁定方向、旧版客户端或嵌入页拒绝时，继续使用当前布局。
+  } finally {
+    rotate.disabled = false
+  }
+}
+
+function updateMode({ deviceType, orientation, immersive }) {
+  const mobile = deviceType === 'phone' || deviceType === 'tablet' || (deviceType === 'unknown' && touch)
+  rotate.hidden = !mobile || !requestMode || orientation === 'landscape'
+  if (!requestMode || checkedInitialMode) return
+  checkedInitialMode = true
+  if (mobile && (orientation !== 'landscape' || !immersive)) requestLandscape()
+}
+
+// App 返回的四边留白已经是 CSS 像素。Web 不支持容器接口，保留原布局。
+function applyArea({ safeArea }) {
+  if (!safeArea) return
+  for (const side of ['top', 'right', 'bottom', 'left']) {
+    const px = safeArea[side]
+    root.style.setProperty('--toy-' + side, (Number.isFinite(px) && px > 0 ? px : 0) + 'px')
+  }
+  root.classList.add('toy-app')
+}
+
+async function watchContainer() {
+  const sdk = window.toy
+  if (!sdk?.isSupport) return
+  let closed = false
+  let off
+  let current
+  const receive = (state) => {
+    if (closed) return
+    current = state
+    applyArea(state)
+    updateMode(state)
+  }
+  async function supports(name) {
+    try {
+      return (await sdk.isSupport(name)) && !closed
+    } catch {
+      return false
+    }
+  }
+  window.addEventListener(
+    'pagehide',
+    () => {
+      closed = true
+      requestMode = undefined
+      off?.()
+    },
+    { once: true },
+  )
+  try {
+    // 订阅会先推送完整状态，也会在旋转、切换沉浸模式时更新。
+    if (await supports('onContainerChange')) {
+      off = sdk.onContainerChange(receive)
+      if (await supports('setContainerMode')) {
+        requestMode = () => sdk.setContainerMode({ orientation: 'landscape', immersive: true })
+        // 有的客户端在注册时同步推送首个状态，有的会稍后推送。
+        if (current) updateMode(current)
+      }
+      return
+    }
+  } catch {
+    // 部分旧客户端只有单次查询接口。
+  }
+  try {
+    if (!(await supports('getContainerState'))) return
+    let latest = 0
+    const refresh = async () => {
+      const id = ++latest
+      try {
+        const state = await sdk.getContainerState()
+        if (id === latest) receive(state)
+      } catch {
+        // 查询失败时保留最近一次有效布局。
+      }
+    }
+    window.addEventListener('resize', refresh)
+    off = () => window.removeEventListener('resize', refresh)
+    refresh()
+  } catch {
+    // 容器不可用时不影响启动。
+  }
+}
+
+// WebView 可能在 load 之后才揭开页面。缓存命中时也要先给开屏一次实际绘制的机会。
+function painted() {
+  return new Promise((resolve) => {
+    function wait() {
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', wait, { once: true })
+        return
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => document.hidden ? wait() : resolve()))
+    }
+    wait()
+  })
+}
+
+async function launch() {
+  const { entry, style } = document.getElementById('toyBoot').dataset
+  // 缓存戳：每次改版更新 game.js 后同步递增 v 参数，强制浏览器/CDN 拉取新版本
+  const entryV = entry + '?v=20261223-13'
+  const status = document.querySelector('#toyOpening [role="status"]')
+  document.getElementById('toyOpening').append(rotate)
+
+  // 横屏和安全区不依赖三维场景。SDK 慢或暂时不可用时也能浏览和御剑。
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) watchContainer()
+  })
+
+  const sheet = document.createElement('link')
+  sheet.rel = 'stylesheet'
+  sheet.href = style
+  const styled = new Promise((resolve, reject) => {
+    sheet.onload = resolve
+    sheet.onerror = reject
+  })
+  // modulepreload 只下载和解析。即使网络很快，也不让同步初始化抢在开屏之前。
+  const preload = document.createElement('link')
+  preload.rel = 'modulepreload'
+  preload.href = entryV
+  document.head.append(sheet, preload)
+  try {
+    await Promise.all([painted(), styled])
+    await import(entryV)
+  } catch (error) {
+    status.textContent = '加载失败，请检查网络'
+    document.querySelector('#toyOpening a').style.animation = 'none'
+    console.error(error)
+  }
+}
+
+window.addEventListener('load', () => setTimeout(launch, 0), { once: true })
+</script>
+<link rel="stylesheet" href="./assets/theme/ui.css" />
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

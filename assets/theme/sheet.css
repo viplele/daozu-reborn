@@ -1,0 +1,197 @@
+/* U4 设置 #sheet / 教学 #tutorial / 确认框 #decision —— 纸书 */
+html.yjsh-skin #sheet {
+  --rule: rgba(29, 35, 32, 0.16);
+  --jade: #2f6f66;
+  background: rgba(12, 20, 18, 0.62);
+}
+html.yjsh-skin #sheet > section {
+  background: linear-gradient(180deg, #f8f1e1, #efe3c9);
+  color: var(--yj-ink);
+  border-block: 0;
+  border-radius: 4px;
+  box-shadow:
+    var(--yj-shadow-3),
+    inset 0 0 0 1px rgba(29, 35, 32, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+html.yjsh-skin #sheet > section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 9h24M2 9V3h4v4h4V3h4v4h4V3h4' fill='none' stroke='%231d2320' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  opacity: 0.5;
+  pointer-events: none;
+}
+html.yjsh-skin #sheet h2 {
+  color: var(--yj-ink);
+}
+html.yjsh-skin #sheet h3 {
+  color: var(--yj-ink);
+}
+html.yjsh-skin .sheetHead {
+  border-bottom: 1px solid var(--yj-line-2);
+}
+html.yjsh-skin .sheetHead svg {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #sheetTitle {
+  color: var(--yj-ink);
+  font-size: 30px;
+  letter-spacing: 0.16em;
+}
+html.yjsh-skin #sheetTabs button {
+  color: var(--yj-ink-2);
+  font-family: var(--yj-font);
+  border-bottom: 2px solid transparent;
+}
+html.yjsh-skin #sheetTabs [aria-selected="true"] {
+  color: var(--yj-cinnabar);
+  border-color: var(--yj-cinnabar);
+  background: linear-gradient(transparent 20%, rgba(179, 55, 42, 0.1));
+}
+html.yjsh-skin #sheetClose {
+  color: var(--yj-ink);
+  background: transparent;
+  border: 1px solid var(--yj-line-2);
+  border-radius: 50%;
+}
+html.yjsh-skin #sheetClose:is(:hover, :focus-visible) {
+  color: var(--yj-paper);
+  background: var(--yj-cinnabar);
+  border-color: var(--yj-cinnabar);
+}
+html.yjsh-skin #guide {
+  scrollbar-color: rgba(29, 35, 32, 0.45) rgba(29, 35, 32, 0.06);
+}
+html.yjsh-skin #settings .options h3 {
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  color: var(--yj-cinnabar);
+  border-bottom: 1px solid rgba(179, 55, 42, 0.35);
+  padding-bottom: 6px;
+}
+html.yjsh-skin #sheet .options button,
+html.yjsh-skin #sheet label.resolution {
+  color: var(--yj-ink);
+  background: transparent;
+  border-bottom: 1px dashed rgba(29, 35, 32, 0.22);
+  font-size: 16px;
+}
+html.yjsh-skin #sheet .options button:hover,
+html.yjsh-skin #sheet .options button:focus-visible,
+html.yjsh-skin #sheet .resolution:hover {
+  background-color: rgba(179, 55, 42, 0.06);
+  border-color: rgba(179, 55, 42, 0.35);
+}
+html.yjsh-skin #sheet .options button span {
+  color: var(--yj-ink-3);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  min-width: 44px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: rgba(29, 35, 32, 0.08);
+  border: 1px solid rgba(29, 35, 32, 0.25);
+}
+html.yjsh-skin #sheet .options button[aria-checked="true"] span {
+  background: var(--yj-cinnabar);
+  color: var(--yj-paper);
+  border-color: transparent;
+}
+html.yjsh-skin #sheet .options button[aria-checked="false"] span {
+  background: transparent;
+}
+html.yjsh-skin #sheet .options button span:after {
+  display: none;
+}
+html.yjsh-skin #sheet select {
+  appearance: none;
+  color: var(--yj-ink);
+  background-color: rgba(255, 252, 244, 0.7);
+  border: 1px solid rgba(29, 35, 32, 0.35);
+  border-radius: 3px;
+  padding: 6px 30px 6px 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231d2320' fill-opacity='.7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px 6px;
+}
+html.yjsh-skin #sheet select option {
+  color: var(--yj-ink);
+  background: #fbf6ea;
+}
+html.yjsh-skin #sheet input[type="range"] {
+  accent-color: var(--yj-cinnabar);
+}
+html.yjsh-skin #resolutionSize {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #tutorial {
+  color: var(--yj-ink);
+  line-height: 1.9;
+}
+html.yjsh-skin #tutorial h3 {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #tutorial dt,
+html.yjsh-skin #tutorial b {
+  color: var(--yj-ink);
+}
+html.yjsh-skin #decision {
+  color: var(--yj-ink);
+  background: linear-gradient(180deg, #f8f1e1, #efe3c9);
+  border: 1px solid rgba(29, 35, 32, 0.18);
+  border-radius: 4px;
+  box-shadow: var(--yj-shadow-3);
+}
+html.yjsh-skin #decision p {
+  color: var(--yj-ink-2);
+}
+html.yjsh-skin #decision button {
+  color: var(--yj-ink);
+  border: 1px solid var(--yj-line-2);
+  border-radius: 3px;
+}
+html.yjsh-skin #accept {
+  background: var(--yj-cinnabar);
+  color: #fff6e6;
+  border-color: transparent;
+}
+html.yjsh-skin #sheet nav {
+  border-top: 1px solid var(--yj-line-2);
+}
+html.yjsh-skin #sheet .primary {
+  background: var(--yj-cinnabar);
+  color: #fff6e6;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(140, 40, 25, 0.35);
+}
+html.yjsh-skin #sheet .primary:is(:hover, :focus-visible) {
+  background: var(--yj-cinnabar-2);
+}
+html.yjsh-skin #sheetAtlas button,
+html.yjsh-skin #sheet nav button {
+  color: var(--yj-ink);
+  border: 1px solid var(--yj-line-2);
+  border-radius: 3px;
+  background: transparent;
+}
+html.yjsh-skin #sheet nav [data-action="home"] {
+  color: var(--yj-ink-2);
+  border: 0;
+  text-decoration: underline;
+}
+html.yjsh-skin #sheet kbd {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #sheet .mobileActions button {
+  color: var(--yj-paper);
+  border: 1px solid rgba(243, 234, 214, 0.5);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}

@@ -1,0 +1,45 @@
+/* 素笺 · 朱砂 —— 全局基础规则 */
+html.yjsh-skin [hidden] {
+  display: none !important;
+}
+html.yjsh-skin body {
+  font-family: var(--yj-font);
+  color: var(--yj-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.yjsh-skin ::selection {
+  background: var(--yj-cinnabar);
+  color: var(--yj-paper);
+}
+html.yjsh-skin :focus-visible {
+  outline: 2px solid var(--yj-cinnabar);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+html.yjsh-skin kbd {
+  font: 11px/1 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.04em;
+  color: var(--yj-cinnabar);
+  background: rgba(255, 252, 244, 0.66);
+  border: 1px solid rgba(179, 55, 42, 0.55);
+  border-radius: 2px;
+  padding: 3px 6px;
+  box-shadow: none;
+}
+html.yjsh-skin button {
+  font-family: inherit;
+}
+html.yjsh-skin .yj-paper-card {
+  background: linear-gradient(180deg, #f8f1e1, #efe3c9);
+  color: var(--yj-ink);
+  border-radius: var(--yj-radius);
+  box-shadow: var(--yj-shadow-2), inset 0 0 0 1px rgba(29, 35, 32, 0.12);
+}
+/* 回纹细带（可复用的装饰） */
+html.yjsh-skin .yj-band {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 9h24M2 9V3h4v4h4V3h4v4h4V3h4' fill='none' stroke='%231d2320' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}

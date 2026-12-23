@@ -1,0 +1,8 @@
+/assets/canglan/tex/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/canglan/env/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

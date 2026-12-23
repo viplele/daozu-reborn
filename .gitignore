@@ -1,0 +1,31 @@
+# 依赖与本地环境
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# 备份/历史（不进入公开仓库）
+_backup/
+versions/
+apk/
+*.bak
+
+# 已移除/禁止再引入的未授权内容
+jieying/
+baixi/
+vision/
+assets/music/
+assets/bgm.js
+assets/bgm-gesture.js
+assets/streetgen.js
+assets/vision_bundle-*.js
+assets/index-BST19s5C.js
+assets/*.jpg
+
+# 本地/编辑器
+.vscode/
+.idea/
+*.tmp
+*.swp

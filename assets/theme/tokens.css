@@ -1,0 +1,29 @@
+/* 素笺 · 朱砂 —— 设计令牌（tokens） */
+html.yjsh-skin {
+  /* 纸 */
+  --yj-paper: #f3ead6;
+  --yj-paper-2: #efe3c9;
+  --yj-paper-3: #e3d2ae;
+  --yj-paper-hi: #fbf6ea;
+  /* 墨 */
+  --yj-ink: #1d2320;
+  --yj-ink-2: #3c443f;
+  --yj-ink-3: #6b7268;
+  --yj-line: rgba(29, 35, 32, 0.16);
+  --yj-line-2: rgba(29, 35, 32, 0.38);
+  /* 朱砂 / 石青 / 赭金 */
+  --yj-cinnabar: #b3372a;
+  --yj-cinnabar-2: #d4553f;
+  --yj-jade: #2f6f66;
+  --yj-gold: #9a7638;
+  /* 阴影 / 圆角 / 字体 / 动效 */
+  --yj-shadow-1: 0 2px 6px rgba(8, 16, 14, 0.18);
+  --yj-shadow-2: 0 12px 34px rgba(8, 16, 14, 0.3);
+  --yj-shadow-3: 0 30px 80px rgba(4, 12, 10, 0.45);
+  --yj-radius: 4px;
+  --yj-font: "YJ Kai", "LXGW WenKai", "Source Han Serif SC", "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  --yj-font-num: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --yj-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --yj-t-fast: 0.16s;
+  --yj-t-mid: 0.28s;
+}

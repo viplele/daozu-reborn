@@ -1,0 +1,242 @@
+/* U6 地图界面 #atlas / #kunScroll —— 纸页（CSS 层） */
+html.yjsh-skin #atlas {
+  --paper: #f3ead6;
+  --ink: #1d2320;
+  --border: rgba(29, 35, 32, 0.2);
+  --jade: #2f6f66;
+  --gold: #b3372a;
+  color: var(--yj-ink);
+  background: linear-gradient(180deg, #f8f1e1, #efe3c9);
+  border: 1px solid rgba(29, 35, 32, 0.2);
+  border-radius: 3px;
+  box-shadow: var(--yj-shadow-3);
+  scrollbar-color: rgba(29, 35, 32, 0.45) rgba(29, 35, 32, 0.06);
+}
+html.yjsh-skin #atlas::backdrop {
+  background: rgba(6, 12, 10, 0.72);
+}
+html.yjsh-skin #atlasTitle {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #atlas .landmark {
+  background: linear-gradient(90deg, transparent, rgba(243, 234, 214, 0.85) 18% 80%, transparent);
+  border-radius: 2px;
+}
+html.yjsh-skin #atlas .landmark[aria-pressed="true"] {
+  background: linear-gradient(90deg, transparent, rgba(179, 55, 42, 0.2) 18% 80%, transparent);
+}
+html.yjsh-skin #atlas .landmark span {
+  color: var(--yj-ink);
+  background: none;
+  text-shadow: none;
+}
+html.yjsh-skin #atlas .landmark svg {
+  filter: none;
+  stroke: #1d2320;
+}
+html.yjsh-skin #atlas .landmark circle {
+  fill: #fbf6ea;
+  stroke: #1d2320;
+}
+html.yjsh-skin #atlas .landmark:is([aria-pressed="true"], :hover) svg {
+  stroke: var(--yj-cinnabar);
+}
+html.yjsh-skin #atlas .landmark:is([aria-pressed="true"], :hover) circle {
+  fill: #b3372a;
+  stroke: #f3ead6;
+}
+html.yjsh-skin #atlas .landmark:is([aria-pressed="true"], :hover) span {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #atlas .chartTools button,
+html.yjsh-skin #atlas .goRow button,
+html.yjsh-skin #atlas #dropPin {
+  color: var(--yj-ink);
+  border: 1px solid var(--yj-line-2);
+  border-radius: 3px;
+  background: rgba(255, 252, 244, 0.6);
+}
+html.yjsh-skin #atlas .goRow button:hover,
+html.yjsh-skin #atlas .chartTools button:hover,
+html.yjsh-skin #atlas #dropPin:hover {
+  color: var(--yj-cinnabar);
+  background-color: rgba(179, 55, 42, 0.1);
+}
+html.yjsh-skin #atlas button:focus-visible {
+  outline: 1.5px solid var(--yj-cinnabar);
+  outline-offset: 2px;
+}
+
+/* ---- 鲲蜕图卷 #kunScroll（M 键）—— 整页纸底 ---- */
+html.yjsh-skin #kunScroll {
+  --ink: #1d2320;
+  --line: rgba(29, 35, 32, 0.2);
+  --gold: #b3372a;
+  --soft: #3c443f;
+  color: var(--yj-ink);
+  background: linear-gradient(180deg, #f8f1e1, #efe3c9);
+  scrollbar-color: rgba(29, 35, 32, 0.45) rgba(29, 35, 32, 0.06);
+}
+html.yjsh-skin #kunScroll::backdrop {
+  background: rgba(6, 12, 10, 0.72);
+}
+/* 顶栏：原来写死深墨绿渐变，必须翻成纸色 */
+html.yjsh-skin #kunScroll header {
+  background: linear-gradient(180deg, #f4ecda, #ebdfc4);
+  border-bottom: 1px solid var(--yj-line-2);
+  color: var(--yj-ink);
+}
+html.yjsh-skin #kunScroll h2 {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll kbd {
+  color: var(--yj-cinnabar);
+  background: rgba(255, 252, 244, 0.7);
+  border: 1px solid rgba(179, 55, 42, 0.5);
+}
+/* 右侧「地点志」面板：原来写死深墨绿渐变，必须翻成纸色 */
+html.yjsh-skin #kunScroll aside {
+  background: linear-gradient(180deg, #f4ecda 0%, #ebdfc4 100%);
+  border-left: 1px solid var(--yj-line-2);
+  color: var(--yj-ink);
+}
+/* 通用按钮：去掉原暗底白字用的发光阴影，统一墨字 */
+html.yjsh-skin #kunScroll button {
+  color: var(--yj-ink);
+  text-shadow: none;
+}
+html.yjsh-skin #kunScroll button:hover,
+html.yjsh-skin #kunScroll button:focus-visible {
+  color: var(--yj-cinnabar);
+  text-shadow: none;
+  background-color: rgba(179, 55, 42, 0.08);
+}
+html.yjsh-skin #kunScroll :is(button, input):focus-visible {
+  outline: 1px solid var(--yj-cinnabar);
+  outline-offset: -2px;
+}
+/* 图卷下方小字与地图区按钮 */
+html.yjsh-skin #kunScroll .kunSilk small {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #kunScroll .kunMap button {
+  color: var(--yj-ink);
+  text-shadow: none;
+}
+html.yjsh-skin #kunScroll .kunMap button:hover {
+  color: var(--yj-cinnabar);
+  background-color: rgba(179, 55, 42, 0.08);
+}
+/* 地点志标题 / 地名版本切换 */
+html.yjsh-skin #kunScroll .kunIndex {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll #kunCount {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #kunScroll .kunNames {
+  border-color: var(--yj-line-2);
+}
+html.yjsh-skin #kunScroll .kunNames button {
+  color: var(--yj-ink);
+}
+html.yjsh-skin #kunScroll .kunNames [aria-pressed="true"],
+html.yjsh-skin #kunScroll .kunNames [aria-pressed="true"]:hover {
+  background: var(--yj-cinnabar);
+  color: #fbf6ea;
+  box-shadow: none;
+}
+html.yjsh-skin #kunScroll #kunAlias {
+  color: var(--yj-ink-2);
+}
+/* 搜索框 */
+html.yjsh-skin #kunScroll input {
+  background: rgba(255, 252, 244, 0.88);
+  color: var(--yj-ink);
+  border: 1px solid var(--yj-line-2);
+  color-scheme: light;
+  caret-color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll input::placeholder {
+  color: var(--yj-ink-3);
+}
+/* 地点列表 */
+html.yjsh-skin #kunScroll #kunSites small {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #kunScroll #kunSites [data-site] {
+  color: var(--yj-ink-2);
+  border-bottom: 1px solid var(--yj-line);
+  text-align: left;
+}
+html.yjsh-skin #kunScroll #kunSites [data-site]:hover {
+  color: var(--yj-cinnabar);
+  background-color: rgba(179, 55, 42, 0.08);
+}
+html.yjsh-skin #kunScroll #kunSites [data-site][aria-pressed="true"] {
+  color: var(--yj-cinnabar);
+  background: rgba(179, 55, 42, 0.14);
+  border-color: var(--yj-cinnabar);
+  box-shadow: inset 2px 0 0 var(--yj-cinnabar);
+}
+/* 详情区文字 */
+html.yjsh-skin #kunScroll article {
+  border-top: 1px solid var(--yj-line-2);
+}
+html.yjsh-skin #kunScroll h3 {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll #kunKind {
+  color: var(--yj-ink-3);
+}
+html.yjsh-skin #kunScroll #kunDistance {
+  color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll #kunLife {
+  color: var(--yj-ink-2);
+}
+html.yjsh-skin #kunScroll #kunLink {
+  color: var(--yj-jade);
+}
+html.yjsh-skin #kunScroll p {
+  color: var(--yj-ink-2);
+}
+/* 详情区功能按钮 */
+html.yjsh-skin #kunScroll :is(#kunFly, #kunWonder, #kunExtraWonder, #kunPalace) {
+  color: var(--yj-ink);
+  background: rgba(255, 252, 244, 0.62);
+  border: 1px solid var(--yj-line-2);
+}
+html.yjsh-skin #kunScroll :is(#kunFly, #kunWonder, #kunExtraWonder, #kunPalace):hover {
+  color: var(--yj-cinnabar);
+  background: rgba(179, 55, 42, 0.1);
+  border-color: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll .kunActions button {
+  color: var(--yj-ink);
+  border: 1px solid var(--yj-line-2);
+  background: transparent;
+}
+html.yjsh-skin #kunScroll .kunActions button:hover {
+  color: var(--yj-cinnabar);
+  border-color: var(--yj-cinnabar);
+  background-color: rgba(179, 55, 42, 0.08);
+}
+html.yjsh-skin #kunScroll #kunNear {
+  color: var(--yj-cinnabar);
+  background: rgba(179, 55, 42, 0.1);
+  border-color: rgba(179, 55, 42, 0.55);
+}
+html.yjsh-skin #kunScroll #kunJump,
+html.yjsh-skin #kunScroll #kunJump:hover {
+  color: #fbf6ea;
+  border: 1px solid var(--yj-cinnabar);
+  text-shadow: none;
+}
+html.yjsh-skin #kunScroll #kunJump {
+  background: var(--yj-cinnabar);
+}
+html.yjsh-skin #kunScroll #kunJump:hover {
+  background: var(--yj-cinnabar-2);
+  border-color: var(--yj-cinnabar-2);
+}
