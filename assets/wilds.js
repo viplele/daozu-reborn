@@ -1,4 +1,4 @@
-// 世界补全层 wilds（由 tower-royale 源码 + src/wild/wildcore.js 机械转换生成；THREE/GLTFLoader 由调用方注入）
+// 世界补全层 wilds（THREE/GLTFLoader 由调用方注入；第三方许可见 THIRD-PARTY-NOTICES.md）
 function makeUtilsCache(T) {
 const {mergeGeometries} = (() => {
 const {
@@ -3217,7 +3217,7 @@ async function buildWilds(T, opts, deps) {
   try { mats(); } catch (e) { warn('mats ' + ((e && e.message) || e)); }
 
   // --------------------------------------------------------------------
-  // 2. 植被几何模板（沿用 tower-royale foliage 的树冠/迎客松/竹丛算法，简化为标准材质）
+  // 2. 植被几何模板（沿用树冠/迎客松/竹丛算法，简化为标准材质）
   // --------------------------------------------------------------------
   function cardGeoW(cards) {
     const pos = [], nor = [], uv = [], col = [], idx = [];

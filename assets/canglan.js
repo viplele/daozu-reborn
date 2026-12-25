@@ -1,4 +1,4 @@
-// 苍澜峡谷场景工厂（由 tower-royale 源码机械转换生成；THREE/GLTFLoader 由调用方注入）
+// 苍澜峡谷场景工厂（THREE/GLTFLoader 由调用方注入；第三方许可见 THIRD-PARTY-NOTICES.md）
 function makeUtilsCache(T) {
 const {mergeGeometries} = (() => {
 const {

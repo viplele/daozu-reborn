@@ -1,4 +1,4 @@
-// 苍澜峡谷纯数据层（由 tower-royale src 机械转换生成）——高度场与地图 SDF，无 THREE 依赖
+// 苍澜峡谷纯数据层——高度场与地图 SDF，无 THREE 依赖；第三方许可见 THIRD-PARTY-NOTICES.md
 const {noise,fbm,smooth,lerp,Rand} = (() => {
 /** Value noise + fbm used for terrain, scattering and procedural textures. */
 const P = new Float32Array(65536); { let s = 12345; for (let i = 0; i < 65536; i++) { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; P[i] = (s >>> 8) / 0x7fffff; } }

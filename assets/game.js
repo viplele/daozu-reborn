@@ -21,9 +21,7 @@ let BXCITY = null,
   BXPIT_CNT = { value: 0 },
   BXPIT_W = 0;
 
-// 已移除街景破坏逻辑（旧调用保留为空操作）。
-//   （扇区重建移除几何 + 碎块翻滚 + 火光/冲击波/烟柱 + 废墟堆），碰撞实时摘除（可入废墟）；
-//   地面弹坑由原版 i.strike 高度场系统天然生效，路面破洞由 bxPits 裁剪 shader 对齐（FIFO 8 槽）。
+// 街景交互钩子（当前版本未启用）。
 const BX_CENTER = { x: 52480, z: 24704 };
 function bxHit(st, ce) {
   window.__BXHIT = (window.__BXHIT || 0) + 1;
@@ -80,7 +78,7 @@ function bxPatchMats() {
   });
 }
 
-// 苍澜峡谷（tower-royale 地图移植）：区域中心/缩放/基座高度（懒计算贴合原地形）
+// 苍澜峡谷：区域中心/缩放/基座高度（懒计算贴合原地形）
 const CGL = { x: 48640, z: 33024, S: 4.5, base: null };
 let CGLBUILT = null,
   CGLBUILT_FOR = null,
@@ -58729,7 +58727,7 @@ function lW(n, t, e, o) {
   const k = ['茶', '药', '布', '器', '鱼', '书', '粮'];
   (s.userData.stalls = []), (s.userData.lanes = []);
   if (E === '苍澜峡谷') {
-    // 苍澜峡谷：tower-royale 地图完整移植（程序化 splat 地形/河道瀑布/宫阙塔楼/植被）。
+    // 苍澜峡谷：程序化 splat 地形/河道瀑布/宫阙塔楼/植被。
     // 地形高度并入 yr（视觉/玩法同源）；塔与石柱圆柱碰撞体经 cglBuildColliders 接 y3 移动链。
     CGLBUILT_FOR = s;
     if (CGLBUILT) s.add(CGLBUILT);
@@ -58813,7 +58811,6 @@ function lW(n, t, e, o) {
       table: null,
     };
   }
-  // 已移除未授权街景模块。
   function C(Z, tt, it, ot, ct, ft) {
     f.stall(Z, tt, it, ot, ct, ft),
       s.userData.stalls.push({ x: Z, y: tt, z: it, yaw: ot, kind: ct, piece: a.pieces.at(-1) });
@@ -64762,7 +64759,7 @@ function VG() {
  <div id="intro">
   <section class="title">
    <h1>${Ef}</h1>
-   <p>道途重启，万法归一。</p>
+   <p>网页 3D 修仙场景实验</p>
    <nav aria-label="启程">
      <button data-action="start" class="primary"><span>御剑入世</span><small>Enter</small></button>
      <button data-action="canglan"><span>苍澜峡谷</span><small>云游秘境</small></button>
@@ -72444,7 +72441,7 @@ const Lq = Dq().catch((n) => {
   }),
   Yy = '0.25.7',
   Iq =
-    '到了天垂城别急着飞走。等十几秒，看祖窑的一盏灯点亮万家。《道祖重修传》——道途重启，万法归一。一个从微末起步的开放世界修仙之旅，更新与调整会持续进行，欢迎留下你的见闻。',
+    '到了天垂城别急着飞走。等十几秒，看祖窑的一盏灯点亮万家。《道祖重修传》——网页 3D 修仙场景实验，欢迎留下你的见闻。',
   Uq = [
     { title: '图卷打开更快', text: '点开就能看地图、选地点。网速慢时，山海细节会稍后变清晰。' },
     { title: '九境小图', text: '打开和放大时先画出整片山海，减少卡顿。' },

@@ -41,7 +41,7 @@ http
     };
     fs.stat(f, (e0, stt) => {
       // 大文件（>50MB）流式发送 + 长缓存。
-      // 1.24GB 城市资产每次刷新重下不可接受；文件名含哈希/种子，内容不变直接 immutable
+      // 文件名含哈希/种子，内容不变直接 immutable
       if (!e0 && stt.size > 5e7) {
         res.writeHead(200, {
           'Content-Type': mime[path.extname(f).toLowerCase()] || 'application/octet-stream',
